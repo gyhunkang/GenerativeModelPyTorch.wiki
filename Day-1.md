@@ -72,7 +72,34 @@ Example: Naive Bayes - Spam Filtering
 #### Gausian Mixture Model (GMM)
 - Multiple Gaussian Distributions in one model
 - GMM is Generalization of GDA
+- GMM models P(Z) and P(X|Z), that enables Generative Modeling
+- assumes latent variable Z that models unknown Class Y
+- use Expectation Maximization (EM) Algorithm to Maximize Likelihood
+- GMM is similar to k-means clustering, but GMM is a probabilistic approach (has μ, σ)
+
+##### EM Algorithm
+1. Initialize variables (μ, σ)
+2. Expectation: Find the Lower Bound of Log-Likelihood ~ L(θ)
+3. Maximization: Find Parameter θ that maximizes Lower Bound 
+4. Repeat steps 2 & 3 until convergence
+5. After convergence, use Bayes' Rule to predict Class Y
+
 
 ##### GMM vs. GDA
 1. in GDA, we know P(X) and P(Y)
 2. in GMM, we do not know the class label - unsupervised learning
+
+##### Jensen's Inequality
+if X is a random variable and φ is a convex function, then
+
+![](https://wikimedia.org/api/rest_v1/media/math/render/svg/0ccf5ccf34d01dc72d23f89f6b762b9dc389d21b)
+
+ if f is stricly convex (i.e. f′‘(x)>0), then E[f(x)]=f(E[X]) only if X=E[X] with probability 1 (X is constant)
+
+#### We use Jensen's Inequality + EM Algorithm to:
+1. find **_Q_**, for fixed **_θ_**
+2. use **_Q_** to find **_θ_** that maximizes log-likelihood lower bound
+where **_Q_** is a random Distribution of **_z_**, and Q(z) = P(z|x, θ)
+
+> What if we cannot directly calculate Posterior Q(z) = P(z|x, θ) ?
+then, we need to model Q in a different way that the calculation is more convenient → Variational Inference
