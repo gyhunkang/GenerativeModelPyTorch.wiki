@@ -28,3 +28,22 @@ Example: Naive Bayes - Spam Filtering
 2. Feature vector 'x' is a one-hot vector, where x=1 when the i-th word in Dictionary is included in the e-mail
 3. Naive Bayes assumes each element x<sub>i</sub> is independent
 
+### Naive Bayes Applications
+1. Text Classification / Spam Filtering / Sentiment Analysis
+2. Recommendation System
+3. Credit Scoring
+4. Medical
+5. Real-time Prediction
+6. Multi-class Prediction
+
+***
+### Gaussian Discriminant Analysis
+- Naive Bayes only works for Discrete **x**
+- GDA works for Continuous **x**
+1. In GDA, we assume that P(X|Y) is of Gaussian Distribution
+2. y ~ Bernoulli(Ф)
+3. x|y = 0 ~ N(μ<sub>0</sub>, Σ)
+4. x|y = 1 ~ N(μ<sub>1</sub>, Σ)
+
+#### Given new input x': use Bayes Rule (Maximum A Posterior) to classify Class y'
+- argmax[ p(y|x) ] = argmax[ p(x|y) p(y) ]
