@@ -21,7 +21,11 @@ Both cost functions are same as Maximizing Log-Likelihood in the Probability sen
 ***
 ### Discriminatory vs. Generative Approach
 1. Discriminatory Approach models the label Y by P(Y | X ; θ) when given X, and trains θ
-2. Generative Approach models the generation process of X by P(X | Y; Ф) and P(Y; θ) and trains θ, Ф
+2. Discriminatory Approach is focused on learning Decision Boundary
+3. Generative Approach models the generation process of X by P(X | Y; Ф) and P(Y; θ) and trains θ, Ф
+4. Generative Approach models the Class Y ~ P(Y) and Data Generation Process P(X|Y)
+5. Generative Approach uses Bayes Rule to predict Class Y: P(Y|X) = P(X|Y)*P(Y) / P(X)
+
 ***
 Example: Naive Bayes - Spam Filtering
 1. Emails are made of Text inputs
@@ -47,3 +51,10 @@ Example: Naive Bayes - Spam Filtering
 
 #### Given new input x': use Bayes Rule (Maximum A Posterior) to classify Class y'
 - argmax[ p(y|x) ] = argmax[ p(x|y) p(y) ]
+
+
+### Generative Model Pipeline
+1. Model _p(y)_ and _p(x|y)_
+2. Learn model parameters by maximizing Joint Likelihood _p(x,y) = p(x|y) p(y)_
+3. express _p(y|x) = [ p(x|y) p(y) ] / p(x)_
+4. predict _argmax [ p(y|x) ] = argmax [ p(x|y) p(y) / p(x) ] = argmax [ p(x|y) p(y) ]_
