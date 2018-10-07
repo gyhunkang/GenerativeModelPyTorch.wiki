@@ -25,6 +25,9 @@ Both cost functions are same as Maximizing Log-Likelihood in the Probability sen
 3. Generative Approach models the generation process of X by P(X | Y; Ф) and P(Y; θ) and trains θ, Ф
 4. Generative Approach models the Class Y ~ P(Y) and Data Generation Process P(X|Y)
 5. Generative Approach uses Bayes Rule to predict Class Y: P(Y|X) = P(X|Y)*P(Y) / P(X)
+6. If in Generative Approach, the assumption of Probabilistic Models are not matching with real distributions, then the performance of the model may not be good.
+7. If in Generative Approach, the assumption of Probabilistic Models are correct, the model is resistant to outliers and can predict well even with little data
+8. As number of data increases, 
 
 ***
 Example: Naive Bayes - Spam Filtering
@@ -58,3 +61,9 @@ Example: Naive Bayes - Spam Filtering
 2. Learn model parameters by maximizing Joint Likelihood _p(x,y) = p(x|y) p(y)_
 3. express _p(y|x) = [ p(x|y) p(y) ] / p(x)_
 4. predict _argmax [ p(y|x) ] = argmax [ p(x|y) p(y) / p(x) ] = argmax [ p(x|y) p(y) ]_
+
+***
+#### Logistic Regression vs. GDA
+1. Both are trying to predict the class Y based on data X
+2. in Logistic Regression, θ<sup>T</sup>x is a linear function, as x is discrete
+3. in GDA, θ<sup>T</sup>x is more complex, in order to deal with continuous x
